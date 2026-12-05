@@ -1,12 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { lernfelder, modules, TradeId, trades } from '@content/curriculum';
-import { exercisesOf } from '@content/exercises';
+import { exercises, exercisesOf } from '@content/exercises';
 import { solids } from '@content/drawing';
 import { caliperTasks } from '@content/measure';
-import { questionsOf } from '@content/quiz';
+import { questions, questionsOf } from '@content/quiz';
 import { tasks } from '@content/tasks';
-import { lessonOf } from '@content/theory';
+import { lessonOf, lessons } from '@content/theory';
 import { Bar } from '@/components/Shell';
 import { updateProgress, useHydrated, useProgress, useT } from '@/lib/progress';
 
@@ -50,30 +50,54 @@ export default function Home() {
     return { ts, qs, es, ms, ds, dDone: ds.filter((x) => p.drawing[x.id]).length, mDone: ms.filter((x) => p.measure[x.id]).length, eDone: es.filter((e) => p.exercises[e.id]).length, tDone: ts.filter((x) => solved(x.id)).length, qDone: qs.filter((q) => p.quiz[q.id]).length };
   };
   const years = [...new Set(lernfelder[trade.id].map((l) => l.year))];
+  const count = (rec: Record<string, boolean>) => Object.values(rec).filter(Boolean).length;
+  const tiles = [
+    { href: '/theorie', cls: 't2', label: t({ de: 'Theorie gelesen', en: 'Theory read' }), done: count(p.theory), total: lessons.length },
+    { href: '/uebungen', cls: 't1', label: t({ de: 'Übungen gelöst', en: 'Exercises solved' }), done: count(p.exercises), total: exercises.length },
+    { href: '/sps', cls: 't3', label: t({ de: 'SPS-Aufgaben', en: 'PLC tasks' }), done: tasks.filter((x) => solved(x.id)).length, total: tasks.length },
+    { href: '/zeichnen', cls: 't4', label: t({ de: 'Zeichnen und Messen', en: 'Drawing and measuring' }), done: count(p.drawing) + count(p.measure), total: solids.length + caliperTasks.length },
+  ];
+  const doneAll = tiles.reduce((n, x) => n + x.done, 0) + count(p.quiz);
+  const totalAll = tiles.reduce((n, x) => n + x.total, 0) + questions.length;
 
   return (
     <div className="page">
-      <div className="hello">
-        <div>
-          <h1>{t({ de: 'Dein Lernplan', en: 'Your learning plan' })}</h1>
-          <p className="muted">
-            {trade.name.de}{' '}
+      <div className="hero">
+        <div className="hero-main">
+          <p>
+            {trade.name.de} ·{' '}
             <button className="link" onClick={() => setTrade(null)}>
               {t({ de: 'Beruf ändern', en: 'Change trade' })}
             </button>
           </p>
+          <h1>{t({ de: 'Dein Lernplan', en: 'Your learning plan' })}</h1>
+          <p>
+            {t({ de: `${doneAll} von ${totalAll} Aufgaben geschafft`, en: `${doneAll} of ${totalAll} tasks done` })}
+          </p>
+          <Bar done={doneAll} total={totalAll} />
+          {next ? (
+            <Link className="btn hero-btn" href={`/sps/${next.id}`}>
+              <small>{Object.keys(p.tasks).length ? t({ de: 'Weiter üben', en: 'Continue practising' }) : t({ de: 'Hier starten', en: 'Start here' })}</small>
+              {t(next.title)} →
+            </Link>
+          ) : (
+            <Link className="btn hero-btn" href="/uebungen">
+              <small>{t({ de: 'Alle SPS-Aufgaben gelöst!', en: 'All PLC tasks solved!' })}</small>
+              {t({ de: 'Zu den Übungen', en: 'Go to the exercises' })} →
+            </Link>
+          )}
         </div>
-        {next ? (
-          <Link className="btn primary big" href={`/sps/${next.id}`}>
-            <small>{Object.keys(p.tasks).length ? t({ de: 'Weiter üben', en: 'Continue practising' }) : t({ de: 'Hier starten', en: 'Start here' })}</small>
-            {t(next.title)} →
-          </Link>
-        ) : (
-          <Link className="btn primary big" href="/quiz">
-            <small>{t({ de: 'Alle SPS-Aufgaben gelöst!', en: 'All PLC tasks solved!' })}</small>
-            {t({ de: 'Zum Quiz', en: 'Go to the quiz' })} →
-          </Link>
-        )}
+        <div className="tiles">
+          {tiles.map((x) => (
+            <Link key={x.href} href={x.href} className={`tile ${x.cls}`}>
+              <span>{x.label}</span>
+              <b>
+                {x.done}
+                <small> / {x.total}</small>
+              </b>
+            </Link>
+          ))}
+        </div>
       </div>
 
       {years.map((y) => (

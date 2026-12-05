@@ -27,6 +27,8 @@ export interface Progress {
   drawing: Record<string, boolean>;
   /** module id -> theory lesson marked as read */
   theory: Record<string, boolean>;
+  /** chosen colour theme; not set = follow the device setting */
+  theme?: 'light' | 'dark';
 }
 export interface ProgressStore {
   load(): Progress;
