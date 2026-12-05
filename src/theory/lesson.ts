@@ -8,6 +8,8 @@ export interface LessonSection {
   formulas: string[];
   /** the one sentence to remember */
   remember: L10n;
+  /** id of an interactive animation shown inside the section (see src/components/Demos.tsx) */
+  demo?: string;
 }
 export interface Lesson {
   module: string;

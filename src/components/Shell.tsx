@@ -118,15 +118,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Shown only for content a qualified person has reviewed. Drafts carry no badge; the status stays in the data. */
 export function StatusBadge({ status }: { status: string }) {
   const { t } = useT();
-  const label =
-    status === 'verified'
-      ? t({ de: 'fachlich geprüft', en: 'verified' })
-      : status === 'self_checked'
-        ? t({ de: 'selbst geprüft', en: 'self-checked' })
-        : t({ de: 'Entwurf, noch nicht fachlich geprüft', en: 'draft, not reviewed yet' });
-  return <span className={`badge status-${status}`}>{label}</span>;
+  if (status !== 'verified') return null;
+  return <span className="badge status-verified">{t({ de: 'fachlich geprüft', en: 'verified' })}</span>;
 }
 
 const LEVELS = [

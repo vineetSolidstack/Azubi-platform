@@ -25,6 +25,7 @@ export default function TheoryList() {
                 {t(modules[l.module])}
                 <small>
                   {l.sections.length} {t({ de: 'Abschnitte', en: 'sections' })}
+                  {l.sections.some((x) => x.demo) && ` · ${l.sections.filter((x) => x.demo).length} ${t({ de: 'Animation zum Ausprobieren', en: 'interactive animation' })}`}
                 </small>
               </span>
             </Link>

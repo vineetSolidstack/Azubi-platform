@@ -8,6 +8,7 @@ import { caliperTasks } from '@content/measure';
 import { questionsOf } from '@content/quiz';
 import { tasks } from '@content/tasks';
 import { lessonOf } from '@content/theory';
+import { Demo } from '@/components/Demos';
 import { StatusBadge } from '@/components/Shell';
 import { localizeNumbers } from '@/exercises/exercise';
 import { updateProgress, useProgress, useT } from '@/lib/progress';
@@ -51,6 +52,7 @@ export default function TheoryPage() {
         {lesson.sections.map((s, i) => (
           <a key={i} href={`#s${i + 1}`}>
             {i + 1}. {t(s.heading)}
+            {s.demo && <span className="toc-anim"> ▶ {t({ de: 'Animation', en: 'animation' })}</span>}
           </a>
         ))}
       </nav>
@@ -64,6 +66,7 @@ export default function TheoryPage() {
             .map((para, k) => (
               <p key={k}>{para}</p>
             ))}
+          {s.demo && <Demo id={s.demo} />}
           {s.formulas.length > 0 && (
             <div className="worked">
               {s.formulas.map((f) => (

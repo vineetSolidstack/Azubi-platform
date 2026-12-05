@@ -40,7 +40,8 @@
         "remember": {
           "de": "Erst Vorsätze umrechnen (mA in A, kΩ in Ω), dann einsetzen.",
           "en": "Convert prefixes first (mA to A, kΩ to Ω), then insert the values."
-        }
+        },
+        "demo": "ohm"
       },
       {
         "heading": {
@@ -407,7 +408,8 @@
         "remember": {
           "de": "UND = Reihenschaltung von Kontakten, ODER = Parallelschaltung.",
           "en": "AND = contacts in series, OR = contacts in parallel."
-        }
+        },
+        "demo": "logic"
       },
       {
         "heading": {
@@ -451,7 +453,8 @@
         "remember": {
           "de": "Einlesen, verarbeiten, ausgeben: das EVA-Prinzip.",
           "en": "Read in, process, output: the EVA principle."
-        }
+        },
+        "demo": "cycle"
       },
       {
         "heading": {
@@ -498,7 +501,8 @@
         "remember": {
           "de": "TON: Einschaltverzögerung. TOF: Ausschaltverzögerung. TP: Impuls.",
           "en": "TON: on-delay. TOF: off-delay. TP: pulse."
-        }
+        },
+        "demo": "timer"
       }
     ]
   },
@@ -556,7 +560,8 @@
         "remember": {
           "de": "4 bis 20 mA macht einen Drahtbruch erkennbar.",
           "en": "4 to 20 mA makes a wire break detectable."
-        }
+        },
+        "demo": "analog"
       }
     ]
   },
@@ -605,7 +610,8 @@
         "remember": {
           "de": "Doppelter Durchmesser bedeutet vierfache Fläche und vierfache Kraft.",
           "en": "Twice the diameter means four times the area and four times the force."
-        }
+        },
+        "demo": "piston"
       },
       {
         "heading": {
@@ -682,7 +688,8 @@
         "remember": {
           "de": "Steht auf dem Leistungsschild 1440 min⁻¹, gehört dazu die Synchrondrehzahl 1500 min⁻¹.",
           "en": "If the rating plate says 1440 min⁻¹, the matching synchronous speed is 1500 min⁻¹."
-        }
+        },
+        "demo": "motor"
       },
       {
         "heading": {
@@ -819,7 +826,8 @@
         "remember": {
           "de": "Nach etwa fünf Zeitkonstanten ist der Endwert praktisch erreicht.",
           "en": "After about five time constants the final value is practically reached."
-        }
+        },
+        "demo": "pt1"
       },
       {
         "heading": {
